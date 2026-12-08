@@ -124,6 +124,30 @@ endif()
 target_include_directories(quad_test PRIVATE "${GEOGRAM_INCLUDE_DIR}")
 target_link_libraries(quad_test "${GEOGRAM_LIBRARY}")
 
+# Headless exporter: run one global-field solver and dump per-corner UV as JSON
+# for the browser quad viewer. No polyscope / geometry-central needed.
+add_executable(quad_param_export
+  src/quad_param_export.cpp
+  src/geogram_quadcover.cpp
+  ${MESH_CORE}
+  "${PARAM_ROOT}/QuadMeshing/GlobalFieldsParam/MIQQuad.cpp"
+  "${PARAM_ROOT}/QuadMeshing/GlobalFieldsParam/QuadCover.cpp"
+  "${PARAM_ROOT}/Solvers/MixedIntegerProgram.cpp"
+)
+target_include_directories(quad_param_export PRIVATE
+  "${PARAM_ROOT}/BaseMesh"
+  "${PARAM_ROOT}/Parameterization"
+  "${PARAM_ROOT}/QuadMeshing/GlobalFieldsParam"
+  "${PARAM_ROOT}/VectorFileds/PrincipalCurvatureFields"
+  "${PARAM_ROOT}/VectorFileds"
+  "${PARAM_ROOT}/VectorFileds/ComplexPolyField"
+  "${PARAM_ROOT}/Solvers"
+  "${PARAM_ROOT}/QuadMeshing"
+  "/opt/homebrew/include/eigen3"
+  "${GEOGRAM_INCLUDE_DIR}"
+)
+target_link_libraries(quad_param_export "${GEOGRAM_LIBRARY}")
+
 add_executable(simple_param
   "${PARAM_UI}/simple-param/src/main.cpp"
   "${PARAM_ROOT}/Parameterization/Parameterization.cpp"
